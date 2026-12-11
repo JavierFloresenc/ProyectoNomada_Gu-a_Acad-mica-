@@ -1,0 +1,32 @@
+---
+const {
+  texto,
+  href = "/contacto",
+  variante = "primario",
+  class: clase = "",
+  ...resto
+} = Astro.props;
+
+// Por defecto toma los estilos de "primario"
+let claseVariante =
+  "bg-accent text-ink-inverse hover:bg-accent-hover border border-transparent";
+
+if (variante === "secundario") {
+  claseVariante =
+    "bg-surface text-ink border border-border hover:bg-surface-muted";
+} else if (variante === "hero") {
+  claseVariante =
+    "bg-mint text-[#0A2240] hover:bg-emerald-300 border border-transparent";
+} else if (variante === "contorno") {
+  claseVariante =
+    "bg-transparent text-white border border-white/40 hover:bg-white/10";
+}
+---
+
+<a
+  href={href}
+  class={`inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-bold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${claseVariante} ${clase}`}
+  {...resto}
+>
+  {texto}
+</a>

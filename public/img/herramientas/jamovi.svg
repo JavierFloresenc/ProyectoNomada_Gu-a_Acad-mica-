@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="jamovi">
+  <title>jamovi</title>
+  <circle cx="128" cy="128" r="120" fill="#3E6DA9"/>
+  <path fill="#FFFFFF" d="M215.39 63.92 L178.70 63.79 L176.73 76.02 C171.49 115.44 142.07 151.30 104.29 163.91 L103.80 63.92 L66.65 63.92 L66.66 207.91 C136.60 209.73 203.09 153.87 212.97 84.49 C214.21 77.73 215.32 70.75 215.39 63.92 Z"/>
+</svg>

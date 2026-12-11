@@ -1,0 +1,106 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const {
+  titulo = "Guía Académica — Centro de Investigación en Perú",
+  descripcion = "Asesoría integral de tesis, psicometría, análisis estadístico (RStudio, Jamovi, SPSS, SmartPLS, ATLAS.ti) y publicación de artículos científicos en APA 7.",
+  imagenOG = "/img/hero-investigacion.jpeg", // Cámbialo a "/img/og-guia-academica.jpg" (1200x630) cuando la tengas
+  tipo = "website",
+  noIndex = false,
+} = Astro.props;
+
+// Construye URLs absolutas seguras (obligatorias para WhatsApp, LinkedIn y Google)
+const urlBase = Astro.site ?? Astro.url;
+const urlCanonica = new URL(Astro.url.pathname, urlBase).href;
+const urlImagenOG = new URL(imagenOG, urlBase).href;
+
+// Datos estructurados (Schema.org) para SEO local en Google
+const schemaOrganizacion = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Guía Académica — Centro de Investigación",
+  url: urlBase.origin,
+  logo: new URL("/img/logo-claro.svg", urlBase).href,
+  description: descripcion,
+  areaServed: "PE",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lima",
+    addressCountry: "PE",
+  },
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon oficial de Guía Académica -->
+    <link rel="icon" type="image/svg+xml" href="/FaviconGA.svg" />
+    <meta name="theme-color" content="#013366" />
+
+    <!-- SEO Principal -->
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="author" content="Guía Académica — Centro de Investigación" />
+    <meta
+      name="robots"
+      content={noIndex ? "noindex, nofollow" : "index, follow"}
+    />
+    <link rel="canonical" href={urlCanonica} />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Guía Académica" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={urlCanonica} />
+    <meta property="og:image" content={urlImagenOG} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Guía Académica — Centro de Investigación, Tesis y Análisis Estadístico"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={urlImagenOG} />
+
+    <!-- Datos estructurados JSON-LD para Google -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaOrganizacion)}
+    />
+
+    <!-- Script anti-parpadeo (FOUC) para Modo Claro / Oscuro -->
+    <script is:inline>
+      const temaGuardado = localStorage.getItem("theme");
+      const prefiereOscuro = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      if (temaGuardado === "dark" || (!temaGuardado && prefiereOscuro)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-canvas text-ink antialiased">
+    <Header />
+
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

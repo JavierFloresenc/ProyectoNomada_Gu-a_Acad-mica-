@@ -1,0 +1,40 @@
+---
+// Botón accesible para alternar entre Modo Claro y Modo Oscuro (soporta varias instancias)
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Cambiar a modo oscuro"
+  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-muted text-ink text-xs font-semibold cursor-pointer transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+>
+  <span class="block dark:hidden" aria-hidden="true">🌙</span>
+  <span class="hidden dark:block" aria-hidden="true">☀️</span>
+  <span data-theme-toggle-text>Oscuro</span>
+</button>
+
+<script>
+  const botones = document.querySelectorAll("[data-theme-toggle]");
+
+  const sincronizarBotones = () => {
+    const esOscuro = document.documentElement.classList.contains("dark");
+    botones.forEach((boton) => {
+      const texto = boton.querySelector("[data-theme-toggle-text]");
+      if (texto) texto.textContent = esOscuro ? "Claro" : "Oscuro";
+      boton.setAttribute(
+        "aria-label",
+        esOscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+      );
+    });
+  };
+
+  botones.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const esOscuro = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", esOscuro ? "dark" : "light");
+      sincronizarBotones();
+    });
+  });
+
+  sincronizarBotones();
+</script>

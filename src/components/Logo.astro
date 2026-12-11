@@ -1,0 +1,23 @@
+---
+// Componente de identidad: se importa dentro de Header.astro
+---
+
+<a
+  href="/"
+  class="inline-flex items-center no-underline rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+  aria-label="Ir al inicio de Guía Académica"
+>
+  <!-- Logo visible en MODO CLARO -->
+  <img
+    src="/img/logo-claro.svg"
+    alt="Guía Académica — Centro de Investigación"
+    class="block dark:hidden h-9 md:h-10 w-auto object-contain shrink-0"
+  />
+
+  <!-- Logo visible en MODO OSCURO -->
+  <img
+    src="/img/logo-oscuro.svg"
+    alt="Guía Académica — Centro de Investigación"
+    class="hidden dark:block h-9 md:h-10 w-auto object-contain shrink-0"
+  />
+</a>

@@ -1,0 +1,117 @@
+---
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { enlacesNav } from "../data/navegacion.js";
+
+const rutaActual = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="sticky top-0 z-30 w-full bg-surface/95 backdrop-blur-md border-b border-border transition-colors">
+  <div class="max-w-6xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between gap-3">
+    <Logo />
+
+    <!-- Navegación para ESCRITORIO (visible desde tablet/md hacia arriba) -->
+    <div class="hidden md:flex items-center gap-4">
+      <nav aria-label="Navegación principal" class="flex items-center gap-1">
+        {enlacesNav.map((enlace) => {
+          const esActivo =
+            enlace.url === "/"
+              ? rutaActual === "/"
+              : rutaActual.startsWith(enlace.url);
+
+          return (
+            <a
+              href={enlace.url}
+              aria-current={esActivo ? "page" : undefined}
+              class={`px-3 py-2 rounded-lg text-sm transition-colors no-underline focus-visible:outline-2 focus-visible:outline-accent ${
+                esActivo
+                  ? "text-accent font-bold bg-accent-soft"
+                  : "text-muted font-medium hover:text-ink hover:bg-surface-muted"
+              }`}
+            >
+              {enlace.texto}
+            </a>
+          );
+        })}
+      </nav>
+
+      <ThemeToggle />
+    </div>
+
+    <!-- Controles para CELULAR (visible solo debajo de md) -->
+    <div class="flex md:hidden items-center gap-2">
+      <ThemeToggle />
+
+      <button
+        id="btn-menu-movil"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-surface-muted text-ink cursor-pointer transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        <!-- Ícono hamburguesa (3 líneas) -->
+        <svg id="icono-abrir" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+        <!-- Ícono cerrar (X) -->
+        <svg id="icono-cerrar" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Panel desplegable para CELULAR -->
+  <nav
+    id="menu-movil"
+    aria-label="Navegación móvil"
+    class="hidden md:hidden border-t border-border bg-surface px-4 py-3"
+  >
+    <ul class="flex flex-col gap-1 list-none p-0 m-0">
+      {enlacesNav.map((enlace) => {
+        const esActivo =
+          enlace.url === "/"
+            ? rutaActual === "/"
+            : rutaActual.startsWith(enlace.url);
+
+        return (
+          <li>
+            <a
+              href={enlace.url}
+              aria-current={esActivo ? "page" : undefined}
+              class={`block px-3 py-2.5 rounded-lg text-sm transition-colors no-underline ${
+                esActivo
+                  ? "text-accent font-bold bg-accent-soft"
+                  : "text-muted font-medium hover:text-ink hover:bg-surface-muted"
+              }`}
+            >
+              {enlace.texto}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btnMenu = document.getElementById("btn-menu-movil");
+  const menuMovil = document.getElementById("menu-movil");
+  const iconoAbrir = document.getElementById("icono-abrir");
+  const iconoCerrar = document.getElementById("icono-cerrar");
+
+  btnMenu?.addEventListener("click", () => {
+    const abierto = !menuMovil?.classList.toggle("hidden");
+    iconoAbrir?.classList.toggle("hidden", abierto);
+    iconoCerrar?.classList.toggle("hidden", !abierto);
+    btnMenu.setAttribute("aria-expanded", String(abierto));
+    btnMenu.setAttribute(
+      "aria-label",
+      abierto ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+    );
+  });
+</script>

@@ -1,1 +1,102 @@
 @import "tailwindcss";
+
+/* 1. Le enseña a Tailwind que el modo oscuro se activa con la clase .dark en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 2. Variables para MODO CLARO (por defecto) */
+:root {
+  --canvas: #f5f8fc; /* Fondo general de la página */
+  --surface: #ffffff; /* Tarjetas, Header y cajas */
+  --surface-muted: #eef2f6; /* Badges neutros y fondos suaves */
+  --ink: #1e293b; /* Texto principal */
+  --muted: #475569; /* Texto secundario y metadatos */
+  --border: #e2e8f0; /* Bordes sutiles */
+
+  --brand: #013366; /* Azul marino institucional */
+  --brand-dark: #0a2240; /* Zafiro profundo (hovers / footer) */
+  --accent: #0d8a6a; /* Esmeralda (legible sobre fondo claro) */
+  --accent-hover: #0a6e54; /* Hover del acento en modo claro */
+  --accent-soft: #e6f7f1; /* Fondo suave para badges destacados */
+  --mint: #71e7b6; /* Menta fija (para elementos sobre azul oscuro) */
+  --ink-inverse: #ffffff; /* Texto que va encima de botones con color --accent */
+}
+
+/* 3. Variables para MODO OSCURO (solo reescribimos los colores) */
+html.dark {
+  --canvas: #0b1120; /* Azul noche profundo */
+  --surface: #131c31; /* Tarjetas y Header elevados */
+  --surface-muted: #1e293b; /* Badges neutros en oscuro */
+  --ink: #f1f5f9; /* Texto principal claro */
+  --muted: #94a3b8; /* Texto secundario legible en oscuro */
+  --border: #26334d; /* Bordes sutiles oscuros */
+
+  --brand: #0f294a; /* Azul institucional adaptado a modo oscuro */
+  --brand-dark: #060d1a; /* Fondo más profundo para footer */
+  --accent: #71e7b6; /* ¡Tu verde menta brilla aquí con alto contraste! */
+  --accent-hover: #4adea6; /* Hover del menta */
+  --accent-soft: rgba(113, 231, 182, 0.14);
+  --mint: #71e7b6;
+  --ink-inverse: #0b1120; /* Texto oscuro sobre botón menta (contraste WCAG AA) */
+}
+
+/* 4. Conecta tus variables dinámicas con las clases utilitarias de Tailwind */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-mint: var(--mint);
+  --color-ink-inverse: var(--ink-inverse);
+}
+
+/* 5. Estilos base globales */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+/* Animación de cinta continua (0 KB de JavaScript) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+
+/* Pausa suave al pasar el mouse para que el usuario pueda leer */
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Accesibilidad: respeta si el usuario desactivó animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

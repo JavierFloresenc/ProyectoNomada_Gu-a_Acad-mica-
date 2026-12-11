@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout
+  titulo="Contacto — Guía Académica"
+  descripcion="Comunícate con Guía Académica para evaluar tu proyecto de investigación o tesis."
+>
+  <section class="max-w-6xl mx-auto px-4 md:px-8 py-14">
+    <span class="text-xs font-bold uppercase tracking-widest text-accent">
+      Contacto Directo
+    </span>
+    <h1 class="text-3xl md:text-4xl font-bold text-ink mt-1 mb-4">
+      Conversemos sobre tu investigación
+    </h1>
+    <p class="text-muted max-w-2xl leading-relaxed mb-10">
+      Cuéntanos en qué etapa te encuentras (tema, instrumento, procesamiento de datos
+      o levantamiento de observaciones) y te indicaremos la ruta técnica recomendada.
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <!-- Canales directos -->
+      <div class="lg:col-span-2 p-6 md:p-8 rounded-2xl bg-brand text-white flex flex-col justify-between gap-6">
+        <div>
+          <h2 class="text-xl font-bold mb-3">Atención rápida</h2>
+          <p class="text-sm text-slate-200 leading-relaxed mb-6">
+            Si prefieres una respuesta directa, escríbenos por WhatsApp o correo
+            electrónico indicando tu carrera y nivel académico.
+          </p>
+          <ul class="space-y-3 text-sm list-none p-0 m-0">
+            <li><strong>Ubicación:</strong> Lima, Perú</li>
+            <li><strong>Horario:</strong> Lunes a sábado, 9:00 a.m. – 7:00 p.m.</li>
+            <li><strong>Correo:</strong> contacto@guiaacademica.pe</li>
+          </ul>
+        </div>
+        <Button
+          texto="Escribir por WhatsApp →"
+          href="https://wa.me/51999999999?text=Hola%20Gu%C3%ADa%20Acad%C3%A9mica%2C%20quisiera%20consultar%20por%20una%20asesor%C3%ADa"
+          variante="hero"
+          target="_blank"
+          rel="noopener noreferrer"
+        />
+      </div>
+
+      <!-- Formulario accesible -->
+      <form class="lg:col-span-3 p-6 md:p-8 rounded-2xl bg-surface border border-border space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="nombre" class="text-sm font-semibold text-ink">
+              Nombre completo *
+            </label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              required
+              placeholder="Ej. Andrea Salazar"
+              class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="correo" class="text-sm font-semibold text-ink">
+              Correo electrónico *
+            </label>
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              required
+              placeholder="andrea@universidad.edu.pe"
+              class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="servicio" class="text-sm font-semibold text-ink">
+            Área de consulta *
+          </label>
+          <select
+            id="servicio"
+            name="servicio"
+            class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
+          >
+            <option>Asesoría Integral de Tesis</option>
+            <option>Psicometría y Análisis Estadístico</option>
+            <option>Artículos Científicos (Scopus / WoS)</option>
+            <option>Corrección APA 7ª Edición</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="mensaje" class="text-sm font-semibold text-ink">
+            Cuéntanos sobre tu proyecto *
+          </label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            required
+            placeholder="Indica tu grado (pregrado/maestría), tema aproximado y etapa actual..."
+            class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="px-6 py-2.5 rounded-lg bg-accent text-ink-inverse text-sm font-bold hover:bg-accent-hover transition-colors cursor-pointer"
+        >
+          Enviar consulta
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

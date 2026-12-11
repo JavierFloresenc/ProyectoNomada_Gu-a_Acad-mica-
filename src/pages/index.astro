@@ -1,22 +1,117 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import ToolsMarquee from "../components/ToolsMarquee.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import BlogCard from "../components/BlogCard.astro";
+import { servicios } from "../data/servicios.js";
+import { articulos } from "../data/articulos.js";
+import ProcessTimeline from "../components/ProcessTimeline.astro";
+
+// Filtramos los 3 servicios destacados y los 3 artículos más recientes
+const serviciosDestacados = servicios.filter((s) => s.destacado);
+const articulosRecientes = articulos.slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-		<slot />
-	<body>
-		<div class="bg-blue-950 text-white p-8">
-			<h1>Astro</h1>
-		</div>
-	
-		
-	</body>
-</html>
+<BaseLayout titulo="Guía Académica — Centro de Investigación">
+  <!-- 1. HERO EN 2 COLUMNAS (Texto + Imagen) -->
+  <section class="w-full bg-brand text-white py-14 md:py-20 border-b border-border">
+    <div class="max-w-6xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Columna izquierda: Propuesta de valor -->
+      <div class="lg:col-span-7">
+        <span class="inline-block text-mint text-xs font-bold uppercase tracking-[0.14em] mb-3">
+          Centro de Investigación · Lima, Perú
+        </span>
+        <h1 class="text-3xl md:text-5xl font-bold leading-tight tracking-tight mb-5">
+          Rigor metodológico, psicometría y análisis de datos para tu investigación
+        </h1>
+        <p class="text-slate-200 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
+          Acompañamos tesis de pregrado y posgrado, validación de instrumentos,
+          análisis cuantitativo y cualitativo (RStudio, Jamovi, SPSS, SmartPLS y ATLAS.ti)
+          y publicación de artículos científicos bajo normas APA 7ª edición.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button texto="Explorar servicios" href="/servicios" variante="hero" />
+          <Button texto="Solicitar evaluación" href="/contacto" variante="contorno" />
+        </div>
+      </div>
+
+      <!-- Columna derecha: Imagen destacada -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-brand-dark shadow-2xl">
+          <img
+            src="/img/hero-investigacion.jpeg"
+            alt="Análisis estadístico, psicometría y asesoría metodológica en Guía Académica"
+            width="600"
+            height="420"
+            loading="eager"
+            class="w-full h-72 md:h-80 object-cover block"
+          />
+          <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-brand-dark/85 backdrop-blur-md border border-white/15 flex items-center justify-between text-xs">
+            <span class="font-bold text-mint">● Respaldo Metodológico</span>
+            <span class="text-slate-200">APA 7 · RStudio · Scopus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROGRAMAS Y ESTÁNDARES EN CÍRCULOS ROTANDO -->
+  <ToolsMarquee />
+
+  <!-- 3. SERVICIOS DESTACADOS -->
+  <section class="max-w-6xl mx-auto px-4 md:px-8 py-16 md:py-20">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-accent">
+          Especialidades
+        </span>
+        <h2 class="text-2xl md:text-3xl font-bold text-ink mt-1">
+          Servicios principales
+        </h2>
+      </div>
+      <a
+        href="/servicios"
+        class="text-sm font-bold text-accent hover:text-accent-hover no-underline transition-colors"
+      >
+        Ver todos los servicios →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {serviciosDestacados.map((servicio) => (
+        <ServiceCard {...servicio} />
+      ))}
+    </div>
+  </section>
+  
+  <ProcessTimeline />
+
+  <!-- 4. ARTÍCULOS RECIENTES DEL BLOG -->
+  <section class="w-full border-t border-border bg-surface/50">
+    <div class="max-w-6xl mx-auto px-4 md:px-8 py-16 md:py-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-accent">
+            Divulgación Técnica
+          </span>
+          <h2 class="text-2xl md:text-3xl font-bold text-ink mt-1">
+            Guías y artículos recientes
+          </h2>
+        </div>
+        <a
+          href="/blog"
+          class="text-sm font-bold text-accent hover:text-accent-hover no-underline transition-colors"
+        >
+          Ir al blog completo →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {articulosRecientes.map((articulo) => (
+          <BlogCard {...articulo} destacado={false} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

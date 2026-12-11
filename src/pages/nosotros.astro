@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MethodCard from "../components/MethodCard.astro";
+import Button from "../components/Button.astro";
+import { pilaresMetodologicos } from "../data/metodologia.js";
+---
+
+<BaseLayout
+  titulo="Nosotros — Guía Académica"
+  descripcion="Conoce el enfoque científico y las herramientas metodológicas de Guía Académica."
+>
+  <section class="max-w-6xl mx-auto px-4 md:px-8 py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start mb-16">
+      <div class="lg:col-span-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-accent">
+          Quiénes Somos
+        </span>
+        <h1 class="text-3xl md:text-4xl font-bold text-ink mt-1 mb-5">
+          Rigor metodológico al servicio de investigadores y tesistas
+        </h1>
+        <p class="text-ink leading-relaxed mb-4">
+          En <strong>Guía Académica — Centro de Investigación</strong> trabajamos con un
+          principio claro: una buena investigación se sostiene en evidencia verificable,
+          instrumentos válidos y análisis estadísticos correctamente interpretados.
+        </p>
+        <p class="text-muted leading-relaxed mb-8">
+          No ofrecemos plantillas genéricas. Analizamos tu problema de estudio, alineamos
+          tu diseño metodológico y te acompañamos para que comprendas y defiendas cada
+          resultado con seguridad frente a tu jurado o comité editorial.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button
+            texto="Descargar brochure (PDF)"
+            href="/brochure.pdf"
+            variante="secundario"
+            target="_blank"
+            rel="noopener noreferrer"
+          />
+          <Button texto="Contactar al equipo" href="/contacto" variante="primario" />
+        </div>
+      </div>
+
+      <aside class="p-6 rounded-2xl bg-surface border border-border shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent mb-4">
+          Ficha del Centro
+        </p>
+        <dl class="space-y-4 text-sm m-0">
+          <div>
+            <dt class="text-muted text-xs">Ubicación</dt>
+            <dd class="font-bold text-ink m-0 mt-0.5">
+              Lima, Perú (Atención remota nacional e internacional)
+            </dd>
+          </div>
+          <div>
+            <dt class="text-muted text-xs">Especialidad</dt>
+            <dd class="font-bold text-ink m-0 mt-0.5">
+              Tesis, Psicometría, Ciencia de Datos y Artículos
+            </dd>
+          </div>
+          <div>
+            <dt class="text-muted text-xs">Estado</dt>
+            <dd class="font-semibold text-accent m-0 mt-0.5">
+              ● Agenda abierta para nuevas asesorías
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+
+    <h2 class="text-2xl font-bold text-ink mb-6">Pilares y Herramientas Técnicas</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {pilaresMetodologicos.map((pilar) => (
+        <MethodCard {...pilar} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

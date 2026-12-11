@@ -1,0 +1,71 @@
+---
+import { herramientas } from "../data/herramientas.js";
+---
+
+<section
+  aria-label="Programas y estándares que utilizamos"
+  class="w-full bg-surface border-b border-border py-10 transition-colors"
+>
+  <div class="max-w-6xl mx-auto px-4 md:px-8">
+    <p class="text-center text-xs font-bold uppercase tracking-[0.16em] text-muted mb-5">
+      Software estadístico y estándares científicos con los que trabajamos
+    </p>
+
+    <!-- AQUÍ: py-3 evita que el borde superior se corte al hacer hover -->
+    <div
+      class="marquee-wrapper relative overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+    >
+      <div class="flex w-max animate-marquee">
+        <!-- Bloque 1 -->
+        <div class="flex items-start gap-7 md:gap-10 pr-7 md:pr-10 shrink-0">
+          {herramientas.map((item) => (
+            <div class="flex flex-col items-center gap-2.5 w-32 shrink-0 group">
+              <!-- AQUÍ: w-24 h-24 agranda el círculo y overflow-hidden contiene el zoom -->
+              <div class="w-24 h-24 rounded-full bg-white border-2 border-border shadow-sm overflow-hidden flex items-center justify-center p-3 transition-transform duration-200 group-hover:scale-105 group-hover:border-accent">
+                <img
+                  src={item.logo}
+                  alt={`Logo de ${item.nombre}`}
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                  style={item.escala ? `transform: scale(${item.escala})` : undefined}
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="text-center leading-tight">
+                <span class="block text-xs font-bold text-ink">{item.nombre}</span>
+                <span class="block text-[11px] text-muted mt-0.5">{item.rol}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Bloque 2 (copia exacta para el bucle continuo) -->
+        <div
+          class="flex items-start gap-7 md:gap-10 pr-7 md:pr-10 shrink-0"
+          aria-hidden="true"
+        >
+          {herramientas.map((item) => (
+            <div class="flex flex-col items-center gap-2.5 w-32 shrink-0 group">
+              <div class="w-24 h-24 rounded-full bg-white border-2 border-border shadow-sm overflow-hidden flex items-center justify-center p-3 transition-transform duration-200 group-hover:scale-105 group-hover:border-accent">
+                <img
+                  src={item.logo}
+                  alt=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                  style={item.escala ? `transform: scale(${item.escala})` : undefined}
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="text-center leading-tight">
+                <span class="block text-xs font-bold text-ink">{item.nombre}</span>
+                <span class="block text-[11px] text-muted mt-0.5">{item.rol}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
