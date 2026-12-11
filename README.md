@@ -1,43 +1,40 @@
-# Astro Starter Kit: Minimal
+# 🎓 Guía Académica — Centro de Investigación
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+Sitio web multipágina (MPA) desarrollado con **Astro** y **Tailwind CSS** para **Guía Académica**, centro de investigación y consultoría metodológica en Lima, Perú. Diseñado con enfoque _mobile-first_, rendimiento ultrarrápido y arquitectura modular.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+🌐 **Sitio en vivo:** [guia-academica-peru.netlify.app](https://guia-academica-peru.netlify.app)
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## ✨ Características principales
+
+- **Arquitectura Astro (0 KB de JS por defecto):** HTML y CSS estáticos optimizados, usando JavaScript solo donde aporta interactividad real (menú móvil y modo oscuro).
+- **Diseño responsivo y Modo Claro / Oscuro:** Adaptado a móvil y escritorio con persistencia de tema sin parpadeo (_anti-FOUC_) y logo adaptable.
+- **Datos centralizados (`src/data/`):** Servicios, navegación, herramientas, metodología y artículos separados de las vistas para un mantenimiento limpio.
+- **Catálogo de servicios y proceso metodológico:** Tarjetas con fotografía editorial, checklist de entregables, carrusel infinito de herramientas estadísticas y línea de tiempo en 4 fases.
+- **Blog académico con rutas dinámicas (`/blog/[slug]`):** 4 artículos de fondo con índice interactivo, tablas comparativas, citas y referencias en formato APA 7.
+- **SEO técnico integrado:** Metadatos dinámicos, Open Graph para vistas previas en redes, datos estructurados JSON-LD, `robots.txt` y favicon personalizado.
+
+---
+
+## 🛠️ Tecnologías
+
+![Astro](https://img.shields.io/badge/Astro-0C1222?style=flat-square&logo=astro&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
+![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
+
+---
+
+## 📁 Estructura del proyecto
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+├── public/                 # Imágenes, favicon y robots.txt
+└── src/
+    ├── components/         # Header, Footer, Cards, Timeline, Marquee, ThemeToggle
+    ├── data/               # Datos centralizados (servicios, articulos, proceso, etc.)
+    ├── layouts/            # BaseLayout.astro (SEO, estructura y tema)
+    ├── pages/              # Rutas: /, /nosotros, /servicios, /contacto, /blog y /blog/[slug]
+    └── styles/             # Configuración global y tokens de Tailwind
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
