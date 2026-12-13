@@ -1,117 +1,180 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/Button.astro";
+import { servicios } from "../data/servicios.js";
 ---
 
 <BaseLayout
-  titulo="Contacto — Guía Académica"
-  descripcion="Comunícate con Guía Académica para evaluar tu proyecto de investigación o tesis."
+  titulo="Contacto y Evaluación — Guía Académica"
+  descripcion="Solicita una evaluación gratuita de tu proyecto de tesis, base de datos estadística o artículo científico. Atención en Lima y todo el Perú."
 >
-  <section class="max-w-6xl mx-auto px-4 md:px-8 py-14">
-    <span class="text-xs font-bold uppercase tracking-widest text-accent">
-      Contacto Directo
-    </span>
-    <h1 class="text-3xl md:text-4xl font-bold text-ink mt-1 mb-4">
-      Conversemos sobre tu investigación
-    </h1>
-    <p class="text-muted max-w-2xl leading-relaxed mb-10">
-      Cuéntanos en qué etapa te encuentras (tema, instrumento, procesamiento de datos
-      o levantamiento de observaciones) y te indicaremos la ruta técnica recomendada.
-    </p>
-
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-      <!-- Canales directos -->
-      <div class="lg:col-span-2 p-6 md:p-8 rounded-2xl bg-brand text-white flex flex-col justify-between gap-6">
-        <div>
-          <h2 class="text-xl font-bold mb-3">Atención rápida</h2>
-          <p class="text-sm text-slate-200 leading-relaxed mb-6">
-            Si prefieres una respuesta directa, escríbenos por WhatsApp o correo
-            electrónico indicando tu carrera y nivel académico.
-          </p>
-          <ul class="space-y-3 text-sm list-none p-0 m-0">
-            <li><strong>Ubicación:</strong> Lima, Perú</li>
-            <li><strong>Horario:</strong> Lunes a sábado, 9:00 a.m. – 7:00 p.m.</li>
-            <li><strong>Correo:</strong> contacto@guiaacademica.pe</li>
-          </ul>
-        </div>
-        <Button
-          texto="Escribir por WhatsApp →"
-          href="https://wa.me/51999999999?text=Hola%20Gu%C3%ADa%20Acad%C3%A9mica%2C%20quisiera%20consultar%20por%20una%20asesor%C3%ADa"
-          variante="hero"
-          target="_blank"
-          rel="noopener noreferrer"
-        />
+  <section class="w-full py-12 md:py-20 transition-colors">
+    <div class="max-w-5xl mx-auto px-4 md:px-8">
+      <!-- Encabezado -->
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-accent">
+          Evaluación Inicial
+        </span>
+        <h1 class="text-3xl md:text-4xl font-bold text-ink mt-1 mb-3 tracking-tight">
+          Cuéntanos sobre tu investigación
+        </h1>
+        <p class="text-sm md:text-base text-muted leading-relaxed m-0">
+          Completa el formulario con los detalles de tu avance y te responderemos en menos de
+          24 horas con una propuesta metodológica clara.
+        </p>
       </div>
 
-      <!-- Formulario accesible -->
-      <form class="lg:col-span-3 p-6 md:p-8 rounded-2xl bg-surface border border-border space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="flex flex-col gap-1.5">
-            <label for="nombre" class="text-sm font-semibold text-ink">
-              Nombre completo *
-            </label>
-            <input
-              id="nombre"
-              name="nombre"
-              type="text"
-              required
-              placeholder="Ej. Andrea Salazar"
-              class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
-            />
-          </div>
-
-          <div class="flex flex-col gap-1.5">
-            <label for="correo" class="text-sm font-semibold text-ink">
-              Correo electrónico *
-            </label>
-            <input
-              id="correo"
-              name="correo"
-              type="email"
-              required
-              placeholder="andrea@universidad.edu.pe"
-              class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
-            />
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="servicio" class="text-sm font-semibold text-ink">
-            Área de consulta *
-          </label>
-          <select
-            id="servicio"
-            name="servicio"
-            class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
-          >
-            <option>Asesoría Integral de Tesis</option>
-            <option>Psicometría y Análisis Estadístico</option>
-            <option>Artículos Científicos (Scopus / WoS)</option>
-            <option>Corrección APA 7ª Edición</option>
-          </select>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="mensaje" class="text-sm font-semibold text-ink">
-            Cuéntanos sobre tu proyecto *
-          </label>
-          <textarea
-            id="mensaje"
-            name="mensaje"
-            rows="4"
-            required
-            placeholder="Indica tu grado (pregrado/maestría), tema aproximado y etapa actual..."
-            class="px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-ink text-sm focus:outline-none focus:border-accent"
-          ></textarea>
-        </div>
-
-        <button
-          type="submit"
-          class="px-6 py-2.5 rounded-lg bg-accent text-ink-inverse text-sm font-bold hover:bg-accent-hover transition-colors cursor-pointer"
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+        <!-- Formulario conectado a Netlify Forms -->
+        <form
+          name="contacto"
+          method="POST"
+          action="/gracias"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="lg:col-span-3 p-6 md:p-8 rounded-2xl bg-surface border border-border shadow-sm space-y-5"
         >
-          Enviar consulta
-        </button>
-      </form>
+          <!-- Campo oculto obligatorio para identificación en Netlify -->
+          <input type="hidden" name="form-name" value="contacto" />
+
+          <!-- Campo trampa anti-spam (oculto para humanos) -->
+          <p class="hidden" aria-hidden="true">
+            <label>
+              No llenes este campo si eres humano:
+              <input name="bot-field" />
+            </label>
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nombre" class="block text-xs font-bold text-ink mb-1.5">
+                Nombre completo *
+              </label>
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                required
+                placeholder="Ej. María Fernanda Quispe"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent"
+              />
+            </div>
+
+            <div>
+              <label for="correo" class="block text-xs font-bold text-ink mb-1.5">
+                Correo electrónico *
+              </label>
+              <input
+                id="correo"
+                name="correo"
+                type="email"
+                required
+                placeholder="tu.correo@ejemplo.com"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="whatsapp" class="block text-xs font-bold text-ink mb-1.5">
+                WhatsApp / Teléfono
+              </label>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                placeholder="Ej. +51 999 888 777"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent"
+              />
+            </div>
+
+            <div>
+              <label for="nivel" class="block text-xs font-bold text-ink mb-1.5">
+                Nivel académico *
+              </label>
+              <select
+                id="nivel"
+                name="nivel"
+                required
+                class="w-full px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-sm text-ink focus:outline-none focus:border-accent"
+              >
+                <option value="">Selecciona una opción</option>
+                <option value="Pregrado">Pregrado / Licenciatura</option>
+                <option value="Maestría">Maestría</option>
+                <option value="Doctorado">Doctorado</option>
+                <option value="Artículo Científico">Artículo Científico / Investigador</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="servicio" class="block text-xs font-bold text-ink mb-1.5">
+              Servicio de interés *
+            </label>
+            <select
+              id="servicio"
+              name="servicio"
+              required
+              class="w-full px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-sm text-ink focus:outline-none focus:border-accent"
+            >
+              <option value="">Selecciona un servicio</option>
+              {servicios.map((s) => (
+                <option value={s.titulo}>{s.titulo}</option>
+              ))}
+              <option value="Otro / Consulta general">Otro / Consulta general</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mensaje" class="block text-xs font-bold text-ink mb-1.5">
+              Cuéntanos tu tema o en qué fase te encuentras *
+            </label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              required
+              placeholder="Ej. Tengo mi matriz aprobada y necesito validar mi cuestionario en Jamovi..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-border bg-canvas text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-accent resize-y"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-6 py-3 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-bold cursor-pointer transition-colors"
+          >
+            Enviar consulta →
+          </button>
+        </form>
+
+        <!-- Panel lateral de información -->
+        <aside class="lg:col-span-2 p-6 rounded-2xl bg-surface border border-border space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-ink mb-1.5 mt-0">
+              ¿Qué ocurre después de enviar?
+            </h2>
+            <p class="text-sm text-muted leading-relaxed m-0">
+              Revisamos tu consulta con un especialista del área metodológica o estadística y
+              coordinamos una breve sesión diagnóstica para definir alcances y tiempos.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-border space-y-3 text-sm text-muted">
+            <p class="m-0">
+              <strong class="text-ink block">Ubicación</strong>
+              Lima, Perú · Atención 100 % online a nivel nacional e internacional
+            </p>
+            <p class="m-0">
+              <strong class="text-ink block">Horario de atención</strong>
+              Lunes a sábado · 9:00 a. m. a 8:00 p. m. (hora Perú)
+            </p>
+            <p class="m-0">
+              <strong class="text-ink block">Confidencialidad</strong>
+              Tus bases de datos, matrices y borradores se tratan bajo estricta reserva académica.
+            </p>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+
+const accesosRapidos = [
+  {
+    titulo: "Catálogo de Servicios",
+    descripcion: "Tesis, psicometría, estadística, APA 7 y artículos científicos.",
+    href: "/servicios",
+  },
+  {
+    titulo: "Blog de Investigación",
+    descripcion: "Guías prácticas con citas y referencias en formato APA 7.",
+    href: "/blog",
+  },
+  {
+    titulo: "Solicitar Evaluación",
+    descripcion: "Cuéntanos en qué fase está tu investigación y te orientamos.",
+    href: "/contacto",
+  },
+];
+---
+
+<BaseLayout
+  titulo="Página no encontrada (404) — Guía Académica"
+  descripcion="La página que buscas no existe o fue movida. Vuelve al inicio o explora nuestros servicios de investigación."
+  noIndex={true}
+>
+  <section class="w-full py-16 md:py-24 transition-colors">
+    <div class="max-w-3xl mx-auto px-4 md:px-8 text-center">
+      <!-- Indicador visual 404 -->
+      <span
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-accent-soft text-accent border border-accent/25 mb-6"
+      >
+        Error 404
+      </span>
+
+      <h1 class="text-3xl md:text-5xl font-bold text-ink tracking-tight leading-tight mb-4">
+        No encontramos la página que buscas
+      </h1>
+
+      <p class="text-base md:text-lg text-muted leading-relaxed max-w-xl mx-auto mb-8">
+        Es posible que el enlace esté mal escrito o que la guía haya cambiado de ubicación.
+        Puedes volver a la portada o ir directo a una de nuestras secciones principales.
+      </p>
+
+      <!-- Botón principal + regreso -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
+        <Button texto="Volver al inicio" href="/" variante="primario" />
+        <a
+          href="/contacto"
+          class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-border bg-surface text-sm font-bold text-ink no-underline transition-colors hover:border-accent hover:text-accent"
+        >
+          Contactar al equipo
+        </a>
+      </div>
+
+      <!-- Accesos rápidos para no perder al visitante -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        {accesosRapidos.map((item) => (
+          <a
+            href={item.href}
+            class="group flex flex-col p-5 rounded-2xl bg-surface border border-border no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md"
+          >
+            <h2 class="text-sm font-bold text-ink group-hover:text-accent transition-colors mb-1.5 mt-0">
+              {item.titulo} <span aria-hidden="true">→</span>
+            </h2>
+            <p class="text-xs text-muted leading-relaxed m-0">
+              {item.descripcion}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
