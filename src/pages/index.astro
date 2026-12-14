@@ -7,6 +7,8 @@ import BlogCard from "../components/BlogCard.astro";
 import { servicios } from "../data/servicios.js";
 import { articulos } from "../data/articulos.js";
 import ProcessTimeline from "../components/ProcessTimeline.astro";
+import { Image } from "astro:assets";
+import heroImg from "../assets/img/hero-investigacion.jpeg";
 
 // Filtramos los 3 servicios destacados y los 3 artículos más recientes
 const serviciosDestacados = servicios.filter((s) => s.destacado);
@@ -39,14 +41,15 @@ const articulosRecientes = articulos.slice(0, 3);
       <!-- Columna derecha: Imagen destacada -->
       <div class="lg:col-span-5">
         <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-brand-dark shadow-2xl">
-          <img
-            src="/img/hero-investigacion.jpeg"
-            alt="Análisis estadístico, psicometría y asesoría metodológica en Guía Académica"
-            width="600"
-            height="420"
-            loading="eager"
-            class="w-full h-72 md:h-80 object-cover block"
-          />
+            <Image
+              src={heroImg}
+              alt="Análisis estadístico, psicometría y asesoría metodológica en Guía Académica"
+              width={1200}
+              quality={80}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-72 md:h-80 object-cover block"
+            />
           <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-brand-dark/85 backdrop-blur-md border border-white/15 flex items-center justify-between text-xs">
             <span class="font-bold text-mint">● Respaldo Metodológico</span>
             <span class="text-slate-200">APA 7 · RStudio · Scopus</span>

@@ -1,9 +1,16 @@
+import asesoriaTesisImg from "../assets/img/servicios/asesoriaTesis.jpg";
+import psicometriaImg from "../assets/img/servicios/psicometria.jpg";
+import articuloCientificoImg from "../assets/img/servicios/articuloCientifico.jpeg";
+import normasApaImg from "../assets/img/servicios/normasApa.jpeg";
+import construccionInstrumentosImg from "../assets/img/servicios/ConstruccionInstrumentos.jpg";
+import estadisticaImg from "../assets/img/servicios/estadistica.jpeg";
+
 export const servicios = [
   {
     id: "asesoria-tesis",
     titulo: "Asesoría Integral de Tesis",
     categoria: "Pregrado y Maestría",
-    imagen: "/img/servicios/asesoriaTesis.jpg", // Cuando tengas tu foto, pon ej: "/img/servicios/asesoria-tesis.jpg"
+    imagen: asesoriaTesisImg,
     descripcion:
       "Te acompañamos de principio a fin en tu tesis: desde aterrizar tu idea y armar la matriz de consistencia hasta levantar las observaciones del jurado y prepararte para sustentar con seguridad.",
     incluye: [
@@ -19,7 +26,7 @@ export const servicios = [
     id: "psicometria-datos",
     titulo: "Psicometría y Análisis Estadístico",
     categoria: "Especialidad",
-    imagen: "/img/servicios/psicometria.jpg",
+    imagen: psicometriaImg,
     descripcion:
       "Procesamos y revisamos tu base de datos con rigor cuantitativo: aplicamos pruebas de hipótesis, análisis factorial y modelos estructurales, y te entregamos cada tabla interpretada para que sepas defender tus resultados.",
     incluye: [
@@ -35,7 +42,7 @@ export const servicios = [
     id: "articulos-cientificos",
     titulo: "Artículos Científicos (Scopus / WoS)",
     categoria: "Publicación Q1–Q3",
-    imagen: "/img/servicios/articuloCientifico.jpeg",
+    imagen: articuloCientificoImg,
     descripcion:
       "Estructuramos contigo tu artículo científico de inicio a fin bajo formato IMRyD o protocolo PRISMA, te orientamos en la elección de la revista indexada adecuada y te respaldamos frente a las observaciones de los revisores.",
     incluye: [
@@ -51,7 +58,7 @@ export const servicios = [
     id: "redaccion-apa",
     titulo: "Corrección de Estilo y Normas APA 7",
     categoria: "Calidad Editorial",
-    imagen: "/img/servicios/normasApa.jpeg",
+    imagen: normasApaImg,
     descripcion:
       "Revisamos tu manuscrito línea por línea para dejar la redacción científica, las citas, las referencias y el formato de tablas impecables bajo APA 7ª edición, para que entregues tu trabajo sin preocuparte por detalles de forma.",
     incluye: [
@@ -67,7 +74,7 @@ export const servicios = [
     id: "instrumentos-encuestas",
     titulo: "Construcción y Validación de Instrumentos",
     categoria: "Medición",
-    imagen: "/img/servicios/ConstruccionInstrumentos.jpg",
+    imagen: construccionInstrumentosImg,
     descripcion:
       "Construimos y validamos contigo escalas y cuestionarios alineados a tus variables de estudio, desde las fichas para el juicio de expertos hasta la prueba piloto con V de Aiken, Alfa de Cronbach y Omega de McDonald.",
     incluye: [
@@ -83,7 +90,7 @@ export const servicios = [
     id: "taller-herramientas",
     titulo: "Consultoría en Software de Investigación",
     categoria: "Sesiones 1 a 1",
-    imagen: "/img/servicios/estadistica.jpeg",
+    imagen: estadisticaImg,
     descripcion:
       "Te guiamos paso a paso en el manejo del software que necesita tu proyecto —RStudio, Jamovi, SPSS, SmartPLS o ATLAS.ti— trabajando directamente sobre tus propios datos para que aprendas a analizarlos e interpretarlos con total seguridad.",
     incluye: [
